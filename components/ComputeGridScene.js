@@ -19,7 +19,7 @@ const THEMES = {
 
 const isLight = () => document.documentElement.classList.contains('light')
 
-export default function ComputeGridScene() {
+export default function ComputeGridScene({ caption }) {
   const mountRef = useRef(null)
   const [failed, setFailed] = useState(false)
 
@@ -295,8 +295,9 @@ export default function ComputeGridScene() {
 
   if (failed) return null
 
+  /* The caption lives here so it disappears with the figure when WebGL is off */
   return (
-    <div>
+    <figure className="mt-10">
       <div
         ref={mountRef}
         className="w-full h-[280px] sm:h-[360px] lg:h-[420px]"
@@ -308,6 +309,9 @@ export default function ComputeGridScene() {
         <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-gold-400" aria-hidden="true" />Power grid</span>
         <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />EV charging</span>
       </div>
-    </div>
+      {caption && (
+        <figcaption className="text-sm text-parchment-400 text-center mt-1 italic">{caption}</figcaption>
+      )}
+    </figure>
   )
 }

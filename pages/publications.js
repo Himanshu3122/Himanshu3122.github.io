@@ -1,11 +1,8 @@
 import Meta from '../components/Meta'
-import Paper from '../components/Paper'
+import Paper, { paperProps as pick } from '../components/Paper'
 import { profile } from '../data/profile'
 import { publications } from '../data/publications'
 import { underReviewPublications } from '../data/underReview'
-
-const FIELDS = ['id', 'title', 'authorsStr', 'venue', 'year', 'status', 'pdf', 'doi', 'preprint', 'code', 'abstract', 'bibtex']
-const pick = (obj) => Object.fromEntries(FIELDS.map(k => [k, obj[k] ?? null]))
 
 export async function getStaticProps() {
   const newestFirst = (a, b) => (b.year || 0) - (a.year || 0) || b.id - a.id

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { profile } from '../data/profile'
@@ -6,11 +7,12 @@ import { underReviewPublications } from '../data/underReview'
 import { newsData } from '../data/news'
 
 import Meta from '../components/Meta'
+import Paper, { paperProps } from '../components/Paper'
 import ErrorBoundary from '../components/ErrorBoundary'
 /* Three.js scene: client-only, and kept out of the initial bundle */
 const ComputeGridScene = dynamic(() => import('../components/ComputeGridScene'), {
   ssr: false,
-  loading: () => <div className="h-[260px] sm:h-[320px]" aria-hidden="true" />,
+  loading: () => <div className="mt-10 h-[280px] sm:h-[360px] lg:h-[420px]" aria-hidden="true" />,
 })
 
 /*
@@ -38,6 +40,11 @@ export async function getStaticProps() {
     props: {
       paperCount: publications.length + underReviewPublications.length,
       acceptedCount: publications.length,
+      /* Accepted papers first (newest first), then manuscripts under review */
+      selected: [
+        ...[...publications].sort((a, b) => (b.year || 0) - (a.year || 0) || b.id - a.id),
+        ...underReviewPublications.map(p => ({ ...p, underReview: true })),
+      ].filter(p => p.selected).map(paperProps),
       news: [...newsData].sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id),
     },
   }
@@ -52,7 +59,13 @@ const shortDate = (d) => {
 /* The bio opens with "I'm ..."; the greeting replaces that opening */
 const bioAfterGreeting = profile.bio.replace(/^I'm\s+/, 'I am ')
 
-export default function Home({ paperCount, acceptedCount, news }) {
+/* News items shown before "Show older news" */
+const NEWS_SHOWN = 6
+
+export default function Home({ paperCount, acceptedCount, selected, news }) {
+  const [allNews, setAllNews] = useState(false)
+  const visibleNews = allNews ? news : news.slice(0, NEWS_SHOWN)
+
   return (
     <>
       <Meta
@@ -93,14 +106,23 @@ export default function Home({ paperCount, acceptedCount, news }) {
                 </p>
               </div>
 
-              <figure className="mt-10 clear-both">
+              {selected.length > 0 && (
+                <section aria-labelledby="selected-heading" className="mt-10">
+                  <h2 id="selected-heading" className="list-heading">Selected publications</h2>
+                  <ul className="paper-list">
+                    {selected.map(pub => <Paper key={pub.id} pub={pub} />)}
+                  </ul>
+                  <p className="mt-4 text-[0.95rem]">
+                    <Link href="/publications/">See all publications &rarr;</Link>
+                  </p>
+                </section>
+              )}
+
+              <div className="clear-both">
                 <ErrorBoundary message="The 3D scene could not be displayed.">
-                  <ComputeGridScene />
+                  <ComputeGridScene caption="Research overview: AI data-center loads, the power grid, and electric-vehicle charging." />
                 </ErrorBoundary>
-                <figcaption className="text-sm text-parchment-400 text-center mt-1 italic">
-                  Research overview: AI data-center loads, the power grid, and electric-vehicle charging.
-                </figcaption>
-              </figure>
+              </div>
 
               {/* Profile links, small caps, as a footer row */}
               <nav aria-label="Profile links" className="home-links mt-14 flex flex-wrap gap-x-6 gap-y-2">
@@ -123,13 +145,18 @@ export default function Home({ paperCount, acceptedCount, news }) {
                 News
               </h2>
               <ul className="space-y-5">
-                {news.map(item => (
+                {visibleNews.map(item => (
                   <li key={item.id}>
                     <p className="font-body text-[0.72rem] uppercase tracking-wide text-parchment-400">{shortDate(item.date)}</p>
                     <p className="font-display text-[0.92rem] leading-snug text-parchment-100 mt-0.5">{item.title}</p>
                   </li>
                 ))}
               </ul>
+              {news.length > NEWS_SHOWN && (
+                <button type="button" className="news-more" aria-expanded={allNews} onClick={() => setAllNews(v => !v)}>
+                  {allNews ? 'Show less' : `Show older news (${news.length - NEWS_SHOWN})`}
+                </button>
+              )}
             </aside>
           </div>
         </div>

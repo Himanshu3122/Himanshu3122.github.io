@@ -124,6 +124,7 @@ export const underReviewPublications = [
   },
   {
     id: 108,
+    selected: true,
     title: "Bounded LLM Intent Interpretation with a Battery-Health-Aware Safety Filter for Electric-Vehicle Driving",
     authors: ["Himanshu Singh"],
     authorsStr: "Himanshu Singh",

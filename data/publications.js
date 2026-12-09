@@ -4,6 +4,7 @@
 export const publications = [
   {
     id: 1,
+    selected: true, // shown under "Selected publications" on the homepage
     title: "A Non-Homogeneous Poisson Process Framework for Dynamic Load Modeling of LLM Inference in GPU Clusters",
     authors: ["Subhadeep Sarkar, Himanshu Singh, Syamantak Doari, Ranjita Chowdhury, Debashis Jana, Bhimsen Tudu"],
     authorsStr: "Subhadeep Sarkar, Himanshu Singh, Syamantak Doari, Ranjita Chowdhury, Debashis Jana, Bhimsen Tudu",
@@ -32,6 +33,7 @@ export const publications = [
   },
   {
     id: 104,
+    selected: true,
     title: "Constrained Multi-Agent Reinforcement Learning with a Convex Safety Projection for Charging a Mixed 2W/3W/4W EV Fleet on a Weak Low-Voltage Network",
     authors: ["Himanshu Singh, Ali Akarma"],
     authorsStr: "Himanshu Singh, Ali Akarma",

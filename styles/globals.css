@@ -119,10 +119,14 @@ main:focus { outline: none; }
 .paper-meta { color: rgb(var(--parchment-300)); font-size: 0.95rem; line-height: 1.5; margin-top: 0.15rem; }
 .paper-link { margin-left: 0.45rem; }
 .author-self { font-weight: 600; color: rgb(var(--parchment-100)); }
-.paper-details { margin-top: 0.3rem; font-size: 0.9rem; }
-.paper-details summary { cursor: pointer; color: rgb(var(--gold-400)); width: fit-content; }
-.paper-details p { margin-top: 0.4rem; color: rgb(var(--parchment-300)); }
-.paper-details pre {
+.paper-toggle {
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+  color: rgb(var(--gold-400));
+}
+.paper-toggle:hover { text-decoration: underline; }
+.paper-panel { margin-top: 0.4rem; font-size: 0.9rem; }
+.paper-panel p { color: rgb(var(--parchment-300)); }
+.paper-panel pre {
   margin-top: 0.4rem;
   padding: 0.75rem 1rem;
   overflow-x: auto;
@@ -149,6 +153,11 @@ main:focus { outline: none; }
   letter-spacing: 0.06em;
   color: rgb(var(--parchment-400));
 }
+.news-more {
+  margin-top: 1.25rem; background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: var(--font-body); font-size: 0.8rem; color: rgb(var(--gold-400));
+}
+.news-more:hover { text-decoration: underline; }
 .home-links a:hover { color: rgb(var(--gold-400)); text-decoration: none; }
 
 /* ================= REDUCED MOTION ================= */
