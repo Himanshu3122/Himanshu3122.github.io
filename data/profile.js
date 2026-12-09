@@ -19,6 +19,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/",
   orcid: "https://orcid.org/0009-0007-8597-1816",
   cv: "/Himanshu_Singh_CV.pdf",
+  // Homepage photo: put the image in public/ and set e.g. "/photo.jpg" (null hides it)
+  photo: null,
 
   bio: "I'm a 4th-year Electrical Engineering undergraduate at the Institute of Engineering & Management, Kolkata, working where power systems meet computing. My research models how cloud and AI data centers draw power: stochastic workload and traffic models, component-level load models, and what those loads mean for grid stability. I also work on multi-agent systems: queueing and branching-process models of multi-agent LLM workflows, and safe multi-agent reinforcement learning for EV charging and communication-constrained control.",
 
