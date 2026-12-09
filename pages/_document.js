@@ -10,10 +10,10 @@ export default function Document() {
     <Html lang="en" className="light">
       <Head>
         <meta charSet="utf-8" />
-        {/* Light is the default; applies a saved "dark" choice before first paint (components/ThemeToggle.js) */}
+        {/* The site has a single light theme; forget any dark-mode choice saved by the old toggle */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(localStorage.getItem('theme')==='dark'){var d=document.documentElement;d.classList.remove('light');d.classList.add('dark')}}catch(e){}",
+            __html: "try{localStorage.removeItem('theme')}catch(e){}",
           }}
         />
         <meta

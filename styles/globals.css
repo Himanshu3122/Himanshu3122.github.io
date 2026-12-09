@@ -12,9 +12,9 @@
 
 /* ================= THEME TOKENS =================
    Space-separated RGB channels, consumed by tailwind.config.js as
-   rgb(var(--token) / <alpha-value>). Dark is the default; <html class="light">
-   switches palettes (set by components/ThemeToggle.js and an inline script
-   in pages/_document.js that runs before first paint). */
+   rgb(var(--token) / <alpha-value>). The site has one light theme:
+   pages/_document.js always sets <html class="light">. The :root values
+   below are the old dark palette, kept only as a fallback. */
 :root {
   --noir-900: 7 11 20;   --noir-800: 11 17 30;  --noir-700: 16 24 40;
   --noir-600: 22 32 51;  --noir-500: 31 43 66;
