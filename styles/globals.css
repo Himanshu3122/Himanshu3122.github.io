@@ -24,13 +24,17 @@
   --parchment-300: 169 184 204; --parchment-400: 132 149 173;
   color-scheme: dark;
 }
+/* Light = the default, academic theme: white paper, near-black ink and one
+   deep "ink blue" accent for links and buttons. */
 html.light {
-  --noir-900: 246 248 251; --noir-800: 255 255 255; --noir-700: 238 242 247;
-  --noir-600: 255 255 255; --noir-500: 221 228 238;
-  --gold-100: 12 74 110;  --gold-200: 7 89 133;   --gold-300: 3 105 161;
-  --gold-400: 2 132 199;  --gold-500: 3 105 161;  --gold-600: 7 89 133;
-  --parchment-100: 15 23 42;  --parchment-200: 30 41 59;
-  --parchment-300: 51 65 85;  --parchment-400: 100 116 139;
+  --noir-900: 255 255 255; --noir-800: 255 255 255; --noir-700: 247 247 245;
+  --noir-600: 255 255 255; --noir-500: 228 228 225;
+  --gold-100: 22 48 99;   --gold-200: 25 56 115;  --gold-300: 29 64 132;
+  --gold-400: 32 73 150;  --gold-500: 29 64 132;  --gold-600: 22 48 99;
+  --parchment-100: 20 20 20;  --parchment-200: 38 38 38;
+  --parchment-300: 68 68 68;  --parchment-400: 110 110 110;
+  /* Typewriter font only in dark mode; academic pages use the text font */
+  --font-jetbrains: var(--font-body);
   color-scheme: light;
 }
 
@@ -355,11 +359,109 @@ main:focus {
 /* ================= LIGHT THEME ADJUSTMENTS =================
    Gradients and Tailwind's fixed status colours (emerald, amber, ...) are
    tuned for a dark background; darken them so they stay readable on white. */
+
+/* ---- Academic look (light theme) ----
+   Plain ink on paper: no gradients, glows, grain or glass. */
+
+/* Gradient headline words become plain ink */
 html.light .gold-text,
 html.light .gold-shimmer {
-  background-image: linear-gradient(120deg, #0284c7 0%, #0369a1 50%, #0e7490 100%);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
 }
-html.light .glass-card { box-shadow: 0 1px 3px rgb(15 23 42 / 0.06); }
+
+/* No film-grain overlay or decorative backdrops */
+html.light body::before { display: none; }
+html.light .bg-grid-pattern,
+html.light .bg-radial-gold { display: none; }
+
+/* Headings: serif, slightly lighter weight, tighter tracking */
+html.light h1, html.light h2, html.light h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgb(var(--parchment-100));
+}
+
+/* Cards: flat white with a hairline border and small corners */
+html.light .glass-card {
+  background: rgb(255 255 255);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgb(var(--noir-500));
+  border-radius: 8px;
+  box-shadow: none;
+}
+html.light .glass-card::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.light .glass-card:hover {
+    background: rgb(255 255 255);
+    border-color: rgb(190 190 186);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.05);
+  }
+}
+
+/* Section dividers: a single hairline rule */
+html.light .section-divider {
+  height: 1px;
+  background: rgb(var(--noir-500));
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Tags: quiet grey labels */
+html.light .tag-badge {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  border-radius: 4px;
+  background: rgb(var(--noir-700));
+  border: 1px solid rgb(var(--noir-500));
+  color: rgb(var(--parchment-300));
+}
+
+/* Publication status stripe: thinner and solid */
+html.light .pub-card-accent[data-status]::before { width: 3px; opacity: 0.85; }
+
+/* Buttons and icon links: small rounded corners instead of pills, no glow */
+html.light a.rounded-full,
+html.light button.rounded-full { border-radius: 6px; }
+html.light [class*="shadow-gold"] { box-shadow: none; }
+
+/* Links read as links */
+html.light main a.text-gold-400:hover { text-decoration: underline; }
+
+/* Navigation: a plain full-width bar with a bottom rule */
+html.light .site-nav {
+  padding-top: 0;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgb(var(--noir-500));
+}
+html.light .site-nav-inner {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.light .site-logo-mark { display: none; }
+html.light .site-logo-last { color: inherit; }
+html.light .nav-pill {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgb(var(--gold-400));
+  border-radius: 0;
+}
+
+/* Hero subtitle: no terminal prompt */
+html.light .type-prompt { display: none; }
+
+/* Plain scrollbar and selection */
+html.light ::-webkit-scrollbar-thumb { background: rgb(190 190 186); }
+html.light ::selection { background: rgb(32 73 150 / 0.18); }
 html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857; }
 html.light .text-green-300, html.light .text-green-400 { color: #15803d; }
 html.light .text-amber-300, html.light .text-amber-400 { color: #b45309; }

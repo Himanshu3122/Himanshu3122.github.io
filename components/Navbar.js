@@ -66,12 +66,12 @@ export default function Navbar() {
         ref={navRef}
         role="navigation"
         aria-label="Primary navigation"
-        className={`nav-enter fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 transition-all duration-500 ${
+        className={`site-nav nav-enter fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 transition-all duration-500 ${
           scrolled ? 'pt-3' : 'pt-5'
         }`}
       >
         {/* Floating rounded bar; it gains a solid backdrop once the page scrolls */}
-        <div className={`max-w-5xl mx-auto pl-3 pr-2 py-2 flex items-center justify-between rounded-2xl border transition-all duration-500 ${
+        <div className={`site-nav-inner max-w-5xl mx-auto pl-3 pr-2 py-2 flex items-center justify-between rounded-2xl border transition-all duration-500 ${
           scrolled
             ? 'bg-noir-800/85 backdrop-blur-md border-gold-500/15 shadow-lg shadow-black/30'
             : 'bg-noir-800/40 backdrop-blur-sm border-parchment-300/10'
@@ -82,11 +82,11 @@ export default function Navbar() {
               whileHover={{ scale: 1.03 }}
               className="flex items-center gap-2.5 cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center flex-shrink-0">
+              <div className="site-logo-mark w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center flex-shrink-0">
                 <span className="font-display text-noir-900 text-base font-bold" aria-hidden="true">{profile.firstName[0]}</span>
               </div>
               <span className="font-display text-parchment-100 text-base font-semibold">
-                {profile.firstName} <span className="text-gold-400">{profile.lastName}</span>
+                {profile.firstName} <span className="site-logo-last text-gold-400">{profile.lastName}</span>
               </span>
             </motion.div>
           </Link>
@@ -110,7 +110,7 @@ export default function Navbar() {
                   {active && (
                     <motion.span
                       layoutId="nav-indicator"
-                      className="absolute inset-0 rounded-full bg-gold-500/15 border border-gold-500/30"
+                      className="nav-pill absolute inset-0 rounded-full bg-gold-500/15 border border-gold-500/30"
                       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                       aria-hidden="true"
                     />

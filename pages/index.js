@@ -23,7 +23,6 @@ const ComputeGridScene = dynamic(() => import('../components/ComputeGridScene'),
   loading: () => <div className="h-[280px] sm:h-[360px] lg:h-[420px]" aria-hidden="true" />,
 })
 import ErrorBoundary from '../components/ErrorBoundary'
-import CircuitBackground from '../components/CircuitBackground'
 import ProjectCover from '../components/ProjectCover'
 
 /* ─── Animated Counter ─── */
@@ -186,7 +185,6 @@ export default function Home({
             style={{ backgroundSize: '56px 56px' }}
             aria-hidden="true"
           />
-          <CircuitBackground />
           <div
             className="absolute -top-48 left-1/2 -translate-x-1/2 bg-radial-gold opacity-50 pointer-events-none"
             style={{ width: 'min(1000px, 130vw)', height: 'min(640px, 100vw)' }}
@@ -236,7 +234,7 @@ export default function Home({
             >
               <span className="sr-only">Modeling the Power Demand of AI Data Centers.</span>
               <span aria-hidden="true">
-                <span className="text-parchment-400">&gt; </span>
+                <span className="type-prompt text-parchment-400">&gt; </span>
                 {prefersReduced ? (
                   <span className="text-gold-300">Modeling the Power Demand of AI Data Centers.</span>
                 ) : (

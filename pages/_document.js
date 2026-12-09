@@ -7,13 +7,13 @@ const SAME_AS = [profile.github, profile.scholar, profile.orcid, profile.twitter
 
 export default function Document() {
   return (
-    <Html lang="en" className="dark">
+    <Html lang="en" className="light">
       <Head>
         <meta charSet="utf-8" />
-        {/* Applies a saved light/dark choice before first paint (components/ThemeToggle.js) */}
+        {/* Light is the default; applies a saved "dark" choice before first paint (components/ThemeToggle.js) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(localStorage.getItem('theme')==='light'){var d=document.documentElement;d.classList.remove('dark');d.classList.add('light')}}catch(e){}",
+            __html: "try{if(localStorage.getItem('theme')==='dark'){var d=document.documentElement;d.classList.remove('light');d.classList.add('dark')}}catch(e){}",
           }}
         />
         <meta
@@ -25,7 +25,7 @@ export default function Document() {
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#070b14" />
+        <meta name="theme-color" content="#ffffff" />
 
         <script
           type="application/ld+json"

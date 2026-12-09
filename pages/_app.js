@@ -17,21 +17,24 @@ import { useEffect } from 'react'
 /*
   The font files live in styles/fonts/ (latin subset, downloaded once from
   Google Fonts) so the build never has to fetch them over the network — a
-  failed download from Google used to fail the whole deploy. All three are
+  failed download from Google used to fail the whole deploy. All are
   variable fonts: one file covers every weight in the given range.
 */
-const spaceGrotesk = localFont({
-  src: '../styles/fonts/SpaceGrotesk-latin.woff2',
-  weight: '300 700',
-  display: 'swap',
-  fallback: ['system-ui', 'sans-serif'],
-})
-
 const inter = localFont({
   src: '../styles/fonts/Inter-latin.woff2',
   weight: '100 900',
   display: 'swap',
   fallback: ['system-ui', 'sans-serif'],
+})
+
+/* Source Serif 4: the academic serif used for headings (normal + italic). */
+const sourceSerif = localFont({
+  src: [
+    { path: '../styles/fonts/SourceSerif4-latin.woff2', weight: '200 900', style: 'normal' },
+    { path: '../styles/fonts/SourceSerif4-Italic-latin.woff2', weight: '200 900', style: 'italic' },
+  ],
+  display: 'swap',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
 })
 
 const jetbrains = localFont({
@@ -68,7 +71,7 @@ export default function App({ Component, pageProps, router }) {
       </Head>
       <style jsx global>{`
         :root {
-          --font-display: ${spaceGrotesk.style.fontFamily};
+          --font-display: ${sourceSerif.style.fontFamily};
           --font-body: ${inter.style.fontFamily};
           --font-jetbrains: ${jetbrains.style.fontFamily};
         }
