@@ -103,7 +103,7 @@ export default function Navbar() {
                   href={link.href}
                   role="listitem"
                   aria-current={active ? 'page' : undefined}
-                  className={`relative px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 ${
+                  className={`nav-link relative px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 ${
                     active ? 'text-gold-300' : 'text-parchment-300 hover:text-parchment-100'
                   }`}
                 >
@@ -124,7 +124,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Download CV (opens in new tab)"
-              className="ml-2 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold-500 text-noir-900 text-sm font-semibold hover:bg-gold-400 transition-all"
+              className="nav-cv ml-2 flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold-500 text-noir-900 text-sm font-semibold hover:bg-gold-400 transition-all"
             >
               <FileText size={13} aria-hidden="true" /> CV
             </a>

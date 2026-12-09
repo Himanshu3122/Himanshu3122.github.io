@@ -25,12 +25,12 @@
   color-scheme: dark;
 }
 /* Light = the default, academic theme: white paper, near-black ink and one
-   deep "ink blue" accent for links and buttons. */
+   deep red accent for links and buttons. */
 html.light {
   --noir-900: 255 255 255; --noir-800: 255 255 255; --noir-700: 247 247 245;
   --noir-600: 255 255 255; --noir-500: 228 228 225;
-  --gold-100: 22 48 99;   --gold-200: 25 56 115;  --gold-300: 29 64 132;
-  --gold-400: 32 73 150;  --gold-500: 29 64 132;  --gold-600: 22 48 99;
+  --gold-100: 100 20 24;  --gold-200: 112 22 27;  --gold-300: 125 25 30;
+  --gold-400: 150 30 36;  --gold-500: 135 27 32;  --gold-600: 110 22 26;
   --parchment-100: 20 20 20;  --parchment-200: 38 38 38;
   --parchment-300: 68 68 68;  --parchment-400: 110 110 110;
   /* Typewriter font only in dark mode; academic pages use the text font */
@@ -460,7 +460,48 @@ html.light .type-prompt { display: none; }
 
 /* Plain scrollbar and selection */
 html.light ::-webkit-scrollbar-thumb { background: rgb(190 190 186); }
-html.light ::selection { background: rgb(32 73 150 / 0.18); }
+html.light ::selection { background: rgb(150 30 36 / 0.15); }
+
+/* Menu: small uppercase text links, no pill or button */
+html.light .site-nav .nav-link,
+html.light .site-nav .nav-cv {
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+html.light .site-nav .nav-link { color: rgb(var(--parchment-400)); }
+html.light .site-nav .nav-link:hover { color: rgb(var(--parchment-100)); }
+html.light .site-nav .nav-link[aria-current="page"] { color: rgb(var(--gold-400)); }
+html.light .nav-pill { display: none; }
+html.light .site-nav .nav-cv {
+  background: transparent;
+  color: rgb(var(--parchment-400));
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  margin-left: 0;
+}
+html.light .site-nav .nav-cv:hover { background: transparent; color: rgb(var(--parchment-100)); }
+html.light .site-nav .nav-cv svg { display: none; }
+
+/* Scroll progress bar: thin solid accent line */
+html.light .scroll-progress { background: rgb(var(--gold-400)); height: 2px; }
+
+/* ================= HOMEPAGE (minimal PhD style) ================= */
+.home-prose p { margin-bottom: 1.1em; }
+.home-prose a { color: rgb(var(--gold-400)); }
+.home-prose a:hover { text-decoration: underline; }
+@media (min-width: 640px) {
+  .home-prose p { text-align: justify; hyphens: auto; }
+}
+.home-links a {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgb(var(--parchment-400));
+}
+.home-links a:hover { color: rgb(var(--gold-400)); }
 html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857; }
 html.light .text-green-300, html.light .text-green-400 { color: #15803d; }
 html.light .text-amber-300, html.light .text-amber-400 { color: #b45309; }
