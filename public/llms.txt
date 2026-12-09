@@ -6,13 +6,10 @@ Himanshu Singh is a B.Tech. Electrical Engineering student at the Institute of E
 
 ## Pages
 
-- **Home**: [https://himanshu3122.github.io/](https://himanshu3122.github.io/) — Research vision, featured projects, and research knowledge graph.
-- **About**: [https://himanshu3122.github.io/about/](https://himanshu3122.github.io/about/) — Biography, education at IEM Kolkata, research experience, skills, and achievements.
-- **Research**: [https://himanshu3122.github.io/research/](https://himanshu3122.github.io/research/) — Accepted papers and manuscripts under review.
-- **Projects**: [https://himanshu3122.github.io/projects/](https://himanshu3122.github.io/projects/) — Data-center power analysis, AI data-center load modeling, and V2G smart-grid optimization.
-- **Research Notes**: [https://himanshu3122.github.io/blog/](https://himanshu3122.github.io/blog/) — Short write-ups of project findings.
-- **News**: [https://himanshu3122.github.io/news/](https://himanshu3122.github.io/news/) — Timeline of paper acceptances, internships, and awards.
-- **Contact**: [https://himanshu3122.github.io/contact/](https://himanshu3122.github.io/contact/) — Collaboration and contact details.
+- **Home**: [https://himanshu3122.github.io/](https://himanshu3122.github.io/) — Introduction, research overview, and news.
+- **Publications**: [https://himanshu3122.github.io/publications/](https://himanshu3122.github.io/publications/) — Accepted papers and manuscripts under review, with BibTeX.
+- **Projects**: [https://himanshu3122.github.io/projects/](https://himanshu3122.github.io/projects/) — Data-center power analysis, AI data-center load modeling, EV charging, and multi-agent systems.
+- **CV**: [https://himanshu3122.github.io/Himanshu_Singh_CV.pdf](https://himanshu3122.github.io/Himanshu_Singh_CV.pdf) — Education, research experience, skills, and achievements.
 
 ## Profiles
 

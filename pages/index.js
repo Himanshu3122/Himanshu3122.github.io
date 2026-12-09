@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import PageTransition from '../components/PageTransition'
 import { profile } from '../data/profile'
 import { publications } from '../data/publications'
 import { underReviewPublications } from '../data/underReview'
-import { newsData } from './news'
+import { newsData } from '../data/news'
 
 import Meta from '../components/Meta'
 import ErrorBoundary from '../components/ErrorBoundary'
@@ -39,7 +38,7 @@ export async function getStaticProps() {
     props: {
       paperCount: publications.length + underReviewPublications.length,
       acceptedCount: publications.length,
-      news: [...newsData].sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id).slice(0, 8),
+      news: [...newsData].sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id),
     },
   }
 }
@@ -60,8 +59,7 @@ export default function Home({ paperCount, acceptedCount, news }) {
         title={`${profile.name} — Electrical Engineering Researcher`}
         description="Electrical Engineering undergraduate at IEM Kolkata researching data-center power modeling, stochastic simulation, and smart-grid optimization."
       />
-      <PageTransition>
-        <div className="home-minimal max-w-[960px] mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-20">
+        <div className="home-minimal max-w-[960px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-16">
           <h1 className="sr-only">{profile.name}</h1>
 
           <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_230px] md:gap-14">
@@ -88,10 +86,10 @@ export default function Home({ paperCount, acceptedCount, news }) {
                 ))}
                 <p>
                   So far I have {paperCount} papers and manuscripts ({acceptedCount} accepted); see my{' '}
-                  <Link href="/research/">publications</Link>, <Link href="/projects/">projects</Link>, and{' '}
+                  <Link href="/publications/">publications</Link>, <Link href="/projects/">projects</Link>, and{' '}
                   <a href={profile.cv} target="_blank" rel="noopener noreferrer">CV</a>. I am open to research
-                  collaborations, internships, and graduate opportunities, so please{' '}
-                  <Link href="/contact/">get in touch</Link>.
+                  collaborations, internships, and graduate opportunities; you can reach me at{' '}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
                 </p>
               </div>
 
@@ -132,13 +130,9 @@ export default function Home({ paperCount, acceptedCount, news }) {
                   </li>
                 ))}
               </ul>
-              <Link href="/news/" className="inline-block mt-5 font-body text-xs uppercase tracking-wide text-gold-400 hover:underline">
-                All news &rarr;
-              </Link>
             </aside>
           </div>
         </div>
-      </PageTransition>
     </>
   )
 }

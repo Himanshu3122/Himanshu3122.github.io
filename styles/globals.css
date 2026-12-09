@@ -1,496 +1,144 @@
-/* Fonts loaded via <link> in _document.js for non-blocking render */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
-  Font variables (--font-display, --font-body, --font-jetbrains) are
-  defined in pages/_app.js from self-hosted next/font instances.
+  One plain, light academic theme: white paper, near-black serif text and a
+  single dark-red accent for links.
+
+  Colour tokens are space-separated RGB channels, consumed by
+  tailwind.config.js as rgb(var(--token) / <alpha-value>):
+    --noir-*       paper and rules
+    --parchment-*  text, darkest (100) to lightest (400)
+    --gold-*       the link accent
+  Font variables (--font-display serif, --font-body sans) are set in
+  pages/_app.js. <html class="light"> is set in pages/_document.js; the 3D
+  figure reads it to pick its light colours.
 */
-
-
-/* ================= THEME TOKENS =================
-   Space-separated RGB channels, consumed by tailwind.config.js as
-   rgb(var(--token) / <alpha-value>). The site has one light theme:
-   pages/_document.js always sets <html class="light">. The :root values
-   below are the old dark palette, kept only as a fallback. */
 :root {
-  --noir-900: 7 11 20;   --noir-800: 11 17 30;  --noir-700: 16 24 40;
-  --noir-600: 22 32 51;  --noir-500: 31 43 66;
-  --gold-100: 224 242 254; --gold-200: 186 230 253; --gold-300: 125 211 252;
-  --gold-400: 56 189 248;  --gold-500: 14 165 233;  --gold-600: 2 132 199;
-  --parchment-100: 230 237 246; --parchment-200: 207 219 234;
-  --parchment-300: 169 184 204; --parchment-400: 132 149 173;
-  color-scheme: dark;
-}
-/* Light = the default, academic theme: white paper, near-black ink and one
-   deep red accent for links and buttons. */
-html.light {
   --noir-900: 255 255 255; --noir-800: 255 255 255; --noir-700: 247 247 245;
   --noir-600: 255 255 255; --noir-500: 228 228 225;
   --gold-100: 100 20 24;  --gold-200: 112 22 27;  --gold-300: 125 25 30;
   --gold-400: 150 30 36;  --gold-500: 135 27 32;  --gold-600: 110 22 26;
   --parchment-100: 20 20 20;  --parchment-200: 38 38 38;
   --parchment-300: 68 68 68;  --parchment-400: 110 110 110;
-  /* Typewriter font only in dark mode; academic pages use the text font */
-  --font-jetbrains: var(--font-body);
   color-scheme: light;
 }
 
-/* ================= RESET ================= */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  min-width: 0; /* Prevents flex overflow globally */
-}
-
 /* ================= BASE ================= */
-html {
-  scroll-behavior: smooth;
-  max-width: 100%;
-  overflow-x: hidden;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background-color: rgb(var(--noir-900));
-  color: rgb(var(--parchment-200));
-  transition: background-color 0.3s ease, color 0.3s ease;
-  font-family: var(--font-body);
-  overflow-x: hidden;
-  /* Responsive Fix: break-word wraps long words at container edge as last resort */
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
-
-/* Responsive Fix: headings use hyphens for long words on narrow screens */
-h1, h2, h3, h4, h5, h6 {
-  hyphens: auto;
-  overflow-wrap: break-word;
-  word-break: break-word;
-}
-
-/* ================= MEDIA ================= */
-img,
-video,
-canvas,
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ================= SCROLLBAR ================= */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: rgb(var(--noir-900));
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--gold-500));
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--gold-400));
-}
-
-/* ================= SELECTION ================= */
-::selection {
-  background: rgba(14, 165, 233, 0.3);
+  background: #fff;
   color: rgb(var(--parchment-100));
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ================= NOISE OVERLAY ================= */
-@media (min-width: 480px) {
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.02;
-    pointer-events: none;
-    z-index: 100;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  }
-}
+a { color: rgb(var(--gold-400)); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-/* ================= TEXT STYLES ================= */
-.gold-text {
-  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
 
-.gold-shimmer {
-  background: linear-gradient(120deg, #38bdf8 0%, #0ea5e9 45%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+img, video, canvas, svg { max-width: 100%; height: auto; }
 
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .gold-shimmer {
-    animation: none;
-    /* background-image, not the `background` shorthand: the shorthand resets
-       background-clip to border-box, which painted a solid gold block over
-       the name instead of gradient text for reduced-motion users. */
-    background-image: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #38bdf8 100%);
-    background-size: auto;
-  }
-}
+::selection { background: rgb(150 30 36 / 0.15); }
 
-/* ================= GLASS CARD ================= */
-.glass-card {
-  background: rgb(var(--noir-600) / 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(14, 165, 233, 0.15);
-  border-radius: 16px;
-  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-}
+:focus-visible { outline: 2px solid rgb(var(--gold-400)); outline-offset: 2px; }
+main:focus { outline: none; }
 
-/* Responsive Fix: hover effects only on pointer devices — prevents stuck hover on touch */
-@media (hover: hover) and (pointer: fine) {
-  .glass-card:hover {
-    border-color: rgba(14, 165, 233, 0.4);
-    background: rgb(var(--noir-600) / 0.85);
-    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.12);
-  }
-}
-
-
-/*
-  Hover glow that follows the pointer. pages/_app.js sets --mx/--my on the
-  card under the cursor. In @layer components so utilities like `absolute`
-  still win over position: relative.
-*/
-@layer components {
-  .glass-card { position: relative; }
-}
-.glass-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--gold-400) / 0.10), transparent 45%);
-}
-@media (hover: hover) and (pointer: fine) {
-  .glass-card:hover::after { opacity: 1; }
-}
-
-/* ================= DIVIDER ================= */
-/* A thin sine wave, a nod to power-demand curves, fading out at both ends */
-.section-divider {
-  height: 14px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 Q15 1 30 7 T60 7 T90 7 T120 7' fill='none' stroke='%2338bdf8' stroke-opacity='0.55' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-position: center;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-}
-html.light .section-divider {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7 Q15 1 30 7 T60 7 T90 7 T120 7' fill='none' stroke='%230284c7' stroke-opacity='0.55' stroke-width='1.2'/%3E%3C/svg%3E");
-}
-
-/* ================= TAG BADGE ================= */
-.tag-badge {
-  font-family: var(--font-jetbrains);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  padding: 2px 10px;
-  border-radius: 9999px;
-  background: rgba(14, 165, 233, 0.1);
-  border: 1px solid rgba(14, 165, 233, 0.2);
-  color: rgb(var(--gold-400));
-  /* Responsive Fix: prevent tag badges from overflowing their container */
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* ================= PUBLICATION CARD ACCENT ================= */
-.pub-card-accent {
-  position: relative;
-}
-.pub-card-accent::before {
-  content: '';
-  position: absolute;
-  left: 10px;
-  top: 16px;
-  height: calc(100% - 32px);
-  width: 3px;
-  background: linear-gradient(180deg, rgb(var(--gold-400)), rgb(var(--gold-500) / 0.1));
-  border-radius: 9999px;
-}
-/* Publication status shown at a glance by the stripe colour */
-.pub-card-accent[data-status]::before { width: 4px; }
-.pub-card-accent[data-status="accepted"]::before,
-.pub-card-accent[data-status="published"]::before { background: linear-gradient(180deg, #10b981, rgb(16 185 129 / 0.15)); }
-.pub-card-accent[data-status="under_review"]::before { background: linear-gradient(180deg, #f59e0b, rgb(245 158 11 / 0.15)); }
-.pub-card-accent[data-status="preprint"]::before { background: linear-gradient(180deg, #8b5cf6, rgb(139 92 246 / 0.15)); }
-
-/* ================= HOVER UNDERLINE NAV ================= */
-/* Fix: these classes were referenced in Navbar.js but never defined */
-.hover-underline {
-  position: relative;
-}
-
-.hover-underline::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: rgba(14, 165, 233, 0.6);
-  transition: width 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hover-underline:hover::after {
-    width: 100%;
-  }
-}
-
-.nav-active::after {
-  width: 100%;
-  background: rgba(14, 165, 233, 1);
-}
-
-/* ================= TYPOGRAPHY ================= */
-@layer base {
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-  }
-}
-
-/* ================= ANIMATIONS ================= */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* Navbar slide-in. CSS so it runs from first paint, not after hydration. */
-@keyframes nav-enter {
-  from { opacity: 0; transform: translateY(-80px); }
-}
-
-.nav-enter {
-  animation: nav-enter 0.6s ease-out;
-}
-
-/* ================= SAFE AREA (iOS notch support) ================= */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  body {
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-
-/* ================= FOCUS STYLES ================= */
-/* Ensure keyboard-navigable elements have visible focus outlines */
-:focus-visible {
-  outline: 2px solid rgba(14, 165, 233, 0.8);
-  outline-offset: 2px;
-}
-
-/*
-  <main> carries tabindex="-1" so the skip link can move focus into it.
-  That makes it programmatically focusable but not tab-reachable, and it
-  should never paint a focus ring around the whole page.
-*/
-main:focus {
-  outline: none;
-}
-
-/* ================= SKIP LINK ================= */
-/*
-  Offscreen until focused. z-index clears the navbar (50) and the noise
-  overlay (100) so it can't be painted over when it appears.
-*/
+/* Offscreen until focused by keyboard */
 .skip-link {
   position: fixed;
   top: 0.5rem;
   left: 0.5rem;
-  z-index: 200;
-  padding: 0.75rem 1.25rem;
-  background: rgb(var(--gold-500));
-  color: rgb(var(--noir-900));
-  font-family: var(--font-jetbrains);
-  font-size: 0.75rem;
-  font-weight: 700;
-  border-radius: 9999px;
-  transform: translateY(calc(-100% - 1rem));
-  transition: transform 0.15s ease-out;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-/* ================= REDUCED MOTION ================= */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  /*
-    html { scroll-behavior: smooth } sits outside this block, so in-page
-    navigation kept animating for users who asked for reduced motion.
-    Framer Motion is handled separately via <MotionConfig reducedMotion="user">.
-  */
-  html {
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ================= LIGHT THEME ADJUSTMENTS =================
-   Gradients and Tailwind's fixed status colours (emerald, amber, ...) are
-   tuned for a dark background; darken them so they stay readable on white. */
-
-/* ---- Academic look (light theme) ----
-   Plain ink on paper: no gradients, glows, grain or glass. */
-
-/* Gradient headline words become plain ink */
-html.light .gold-text,
-html.light .gold-shimmer {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: inherit;
-}
-
-/* No film-grain overlay or decorative backdrops */
-html.light body::before { display: none; }
-html.light .bg-grid-pattern,
-html.light .bg-radial-gold { display: none; }
-
-/* Headings: serif, slightly lighter weight, tighter tracking */
-html.light h1, html.light h2, html.light h3 {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-/* Cards: flat white with a hairline border and small corners */
-html.light .glass-card {
-  background: rgb(255 255 255);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: #fff;
   border: 1px solid rgb(var(--noir-500));
-  border-radius: 8px;
-  box-shadow: none;
-}
-html.light .glass-card::after { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  html.light .glass-card:hover {
-    background: rgb(255 255 255);
-    border-color: rgb(190 190 186);
-    box-shadow: 0 2px 10px rgb(0 0 0 / 0.05);
-  }
-}
-
-/* Section dividers: a single hairline rule */
-html.light .section-divider {
-  height: 1px;
-  background: rgb(var(--noir-500));
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-/* Tags: quiet grey labels */
-html.light .tag-badge {
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  letter-spacing: 0;
-  border-radius: 4px;
+  font-size: 0.85rem;
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ================= HEADER AND FOOTER ================= */
+.site-header { border-bottom: 1px solid rgb(var(--noir-500)); }
+.site-header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+@media (min-width: 640px) { .site-header-inner { padding-left: 2rem; padding-right: 2rem; } }
+.site-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: rgb(var(--parchment-100));
+}
+.site-name:hover { text-decoration: none; }
+.site-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 1rem; }
+.site-links a { color: rgb(var(--parchment-300)); }
+.site-links a:hover { color: rgb(var(--gold-400)); text-decoration: none; }
+.site-links a[aria-current="page"] { color: rgb(var(--parchment-100)); font-weight: 600; }
+
+.site-footer {
+  max-width: 960px;
+  margin: 3rem auto 0;
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid rgb(var(--noir-500));
+  font-size: 0.85rem;
+  color: rgb(var(--parchment-400));
+}
+@media (min-width: 640px) { .site-footer { padding-left: 2rem; padding-right: 2rem; } }
+
+/* ================= INNER PAGES ================= */
+.page { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
+@media (min-width: 640px) { .page { padding: 3.5rem 2rem 2rem; } }
+.page-title { font-size: 2rem; line-height: 1.2; }
+.page-lede { margin-top: 0.5rem; color: rgb(var(--parchment-300)); }
+.list-heading {
+  margin-top: 2.25rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgb(var(--noir-500));
+  font-size: 1.3rem;
+}
+
+/* Publications and projects in citation style */
+.paper-list, .project-list { list-style: none; padding: 0; margin: 0; }
+.paper, .project { margin-top: 1.25rem; }
+.project-list .project { margin-top: 1.75rem; }
+.paper-title { font-weight: 600; line-height: 1.4; }
+.paper-meta { color: rgb(var(--parchment-300)); font-size: 0.95rem; line-height: 1.5; margin-top: 0.15rem; }
+.paper-link { margin-left: 0.45rem; }
+.author-self { font-weight: 600; color: rgb(var(--parchment-100)); }
+.paper-details { margin-top: 0.3rem; font-size: 0.9rem; }
+.paper-details summary { cursor: pointer; color: rgb(var(--gold-400)); width: fit-content; }
+.paper-details p { margin-top: 0.4rem; color: rgb(var(--parchment-300)); }
+.paper-details pre {
+  margin-top: 0.4rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
   background: rgb(var(--noir-700));
   border: 1px solid rgb(var(--noir-500));
-  color: rgb(var(--parchment-300));
-}
-
-/* Publication status stripe: thinner and solid */
-html.light .pub-card-accent[data-status]::before { width: 3px; opacity: 0.85; }
-
-/* Buttons and icon links: small rounded corners instead of pills, no glow */
-html.light a.rounded-full,
-html.light button.rounded-full { border-radius: 6px; }
-html.light [class*="shadow-gold"] { box-shadow: none; }
-
-/* Links read as links */
-html.light main a.text-gold-400:hover { text-decoration: underline; }
-
-/* Navigation: a plain full-width bar with a bottom rule */
-html.light .site-nav {
-  padding-top: 0;
-  background: rgb(255 255 255 / 0.94);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgb(var(--noir-500));
-}
-html.light .site-nav-inner {
-  background: transparent;
-  border-color: transparent;
-  border-radius: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-html.light .site-logo-mark { display: none; }
-html.light .site-logo-last { color: inherit; }
-html.light .nav-pill {
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid rgb(var(--gold-400));
-  border-radius: 0;
-}
-
-/* Hero subtitle: no terminal prompt */
-html.light .type-prompt { display: none; }
-
-/* Plain scrollbar and selection */
-html.light ::-webkit-scrollbar-thumb { background: rgb(190 190 186); }
-html.light ::selection { background: rgb(150 30 36 / 0.15); }
-
-/* Menu: small uppercase text links, no pill or button */
-html.light .site-nav .nav-link,
-html.light .site-nav .nav-cv {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.78rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  line-height: 1.5;
+  white-space: pre;
 }
-html.light .site-nav .nav-link { color: rgb(var(--parchment-400)); }
-html.light .site-nav .nav-link:hover { color: rgb(var(--parchment-100)); }
-html.light .site-nav .nav-link[aria-current="page"] { color: rgb(var(--gold-400)); }
-html.light .nav-pill { display: none; }
-html.light .site-nav .nav-cv {
-  background: transparent;
-  color: rgb(var(--parchment-400));
-  padding-left: 0.75rem;
-  padding-right: 0.75rem;
-  margin-left: 0;
-}
-html.light .site-nav .nav-cv:hover { background: transparent; color: rgb(var(--parchment-100)); }
-html.light .site-nav .nav-cv svg { display: none; }
+.project-text { margin-top: 0.35rem; color: rgb(var(--parchment-200)); }
+.project-label { font-style: italic; }
+.project-status { font-weight: 400; color: rgb(var(--parchment-400)); }
 
-/* Scroll progress bar: thin solid accent line */
-html.light .scroll-progress { background: rgb(var(--gold-400)); height: 2px; }
-
-/* ================= HOMEPAGE (minimal PhD style) ================= */
+/* ================= HOMEPAGE ================= */
 .home-prose p { margin-bottom: 1.1em; }
-.home-prose a { color: rgb(var(--gold-400)); }
-.home-prose a:hover { text-decoration: underline; }
 @media (min-width: 640px) {
   .home-prose p { text-align: justify; hyphens: auto; }
 }
@@ -501,38 +149,9 @@ html.light .scroll-progress { background: rgb(var(--gold-400)); height: 2px; }
   letter-spacing: 0.06em;
   color: rgb(var(--parchment-400));
 }
-.home-links a:hover { color: rgb(var(--gold-400)); }
-html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857; }
-html.light .text-green-300, html.light .text-green-400 { color: #15803d; }
-html.light .text-amber-300, html.light .text-amber-400 { color: #b45309; }
-html.light .text-yellow-300, html.light .text-yellow-400 { color: #a16207; }
-html.light .text-sky-300, html.light .text-sky-400 { color: #0369a1; }
-html.light .text-violet-300, html.light .text-violet-400 { color: #6d28d9; }
-html.light .text-purple-300, html.light .text-purple-400 { color: #7e22ce; }
-html.light .text-rose-300, html.light .text-rose-400 { color: #be123c; }
-html.light .text-red-300, html.light .text-red-400 { color: #b91c1c; }
-html.light .text-teal-300, html.light .text-teal-400 { color: #0f766e; }
-html.light .text-cyan-300, html.light .text-cyan-400 { color: #0e7490; }
-html.light .text-blue-300, html.light .text-blue-400 { color: #1d4ed8; }
-html.light .text-indigo-300, html.light .text-indigo-400 { color: #4338ca; }
-html.light .text-orange-300, html.light .text-orange-400 { color: #c2410c; }
-html.light .text-lime-300, html.light .text-lime-400 { color: #4d7c0f; }
-html.light .text-pink-300, html.light .text-pink-400 { color: #be185d; }
-html.light .text-gray-300, html.light .text-gray-400 { color: #374151; }
-html.light [class*="bg-emerald-900"] { background-color: rgb(16 185 129 / 0.12); }
-html.light [class*="bg-green-900"] { background-color: rgb(34 197 94 / 0.12); }
-html.light [class*="bg-amber-900"] { background-color: rgb(245 158 11 / 0.12); }
-html.light [class*="bg-yellow-900"] { background-color: rgb(234 179 8 / 0.12); }
-html.light [class*="bg-sky-900"] { background-color: rgb(14 165 233 / 0.12); }
-html.light [class*="bg-violet-900"] { background-color: rgb(139 92 246 / 0.12); }
-html.light [class*="bg-purple-900"] { background-color: rgb(168 85 247 / 0.12); }
-html.light [class*="bg-rose-900"] { background-color: rgb(244 63 94 / 0.12); }
-html.light [class*="bg-red-900"] { background-color: rgb(239 68 68 / 0.12); }
-html.light [class*="bg-teal-900"] { background-color: rgb(20 184 166 / 0.12); }
-html.light [class*="bg-cyan-900"] { background-color: rgb(6 182 212 / 0.12); }
-html.light [class*="bg-blue-900"] { background-color: rgb(59 130 246 / 0.12); }
-html.light [class*="bg-indigo-900"] { background-color: rgb(99 102 241 / 0.12); }
-html.light [class*="bg-orange-900"] { background-color: rgb(249 115 22 / 0.12); }
-html.light [class*="bg-lime-900"] { background-color: rgb(132 204 22 / 0.12); }
-html.light [class*="bg-pink-900"] { background-color: rgb(236 72 153 / 0.12); }
-html.light [class*="bg-gray-900"] { background-color: rgb(107 114 128 / 0.12); }
+.home-links a:hover { color: rgb(var(--gold-400)); text-decoration: none; }
+
+/* ================= REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -7,19 +7,12 @@
     "build": "node scripts/generate_sitemap.js && next build",
     "start": "next start",
     "export": "next build",
-    "lint": "eslint .",
-    "images": "node scripts/optimize_images.js"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "d3-drag": "3.0.0",
-    "d3-force": "3.0.0",
-    "d3-selection": "3.0.0",
-    "framer-motion": "11.1.9",
-    "lucide-react": "0.378.0",
     "next": "^16.3.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-type-animation": "3.2.0",
     "three": "0.170.0"
   },
   "devDependencies": {
