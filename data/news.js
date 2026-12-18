@@ -2,6 +2,11 @@
 // News items shown on the homepage, newest first. Each needs id, date and title.
 export const newsData = [
   {
+    id: 12,
+    date: 'December 2026',
+    title: 'Paper accepted: Physics-Informed Attack Detection and Shielded Multi-Agent Mitigation for Inverter-Dominated Distribution Grids: A Simulation Study — IEEE ECAI 2027',
+  },
+  {
     id: 11,
     date: 'November 2026',
     title: 'Paper accepted: Constrained Multi-Agent Reinforcement Learning with a Convex Safety Projection for Charging a Mixed 2W/3W/4W EV Fleet on a Weak Low-Voltage Network — IEEE GECA 2027',
