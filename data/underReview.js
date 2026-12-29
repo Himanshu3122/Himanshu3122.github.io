@@ -127,8 +127,8 @@ export const underReviewPublications = [
   {
     id: 108,
     title: "Bounded LLM Intent Interpretation with a Battery-Health-Aware Safety Filter for Electric-Vehicle Driving",
-    authors: ["Himanshu Singh"],
-    authorsStr: "Himanshu Singh",
+    authors: ["Himanshu Singh, Ahmed Ayman"],
+    authorsStr: "Himanshu Singh, Ahmed Ayman",
     venue: "Under Review · IEEE International Conference on Smart Power, Energy, Renewables, and Transportation (IEEE-SPERT 2027)",
     venueShort: "IEEE SPERT 2027 (Under Review)",
     type: "conference",
