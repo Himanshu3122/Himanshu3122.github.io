@@ -69,8 +69,8 @@ export const projects = [
   {
     id: 5,
     cover: "queue",
-    title: "Queueing & Branching-Process Models of Multi-Agent LLM Workflows",
-    description: "Queueing and branching-process models that predict the latency, failure, and cost of multi-agent LLM workflows directly from the structure of the workflow.",
+    title: "Error Decomposition in a Queueing Model of Multi-Agent LLM Workflows",
+    description: "A queueing model of multi-agent LLM workflows whose prediction error is split into its three sources: the approximation itself, the assumed workflow structure, and the arrival process.",
     technologies: ["Queueing Theory", "Branching Processes", "LLMs", "Multi-Agent Systems"],
     github: "https://github.com/Himanshu3122/Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows",
     demo: null,
@@ -83,8 +83,8 @@ export const projects = [
   {
     id: 6,
     cover: "hierarchy",
-    title: "Risk-Calibrated Communication & Safe Recovery in Hierarchical MARL",
-    description: "Risk-calibrated communication and adaptive safe recovery for hierarchical multi-agent reinforcement learning when agents face compound communication failures.",
+    title: "Risk-Calibrated Message Gating in Multi-Agent RL",
+    description: "Risk-calibrated message gating for multi-agent reinforcement learning: how well agents hold up against misleading senders, and where that robustness breaks down.",
     technologies: ["Multi-Agent RL", "Hierarchical RL", "Safe RL"],
     github: "https://github.com/Himanshu3122/Risk-Calibrated-Communication-and-Adaptive-Safe-Recovery-in-Hierarchical-Multi-Agent-RL.",
     demo: null,

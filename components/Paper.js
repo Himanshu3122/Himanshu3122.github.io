@@ -2,7 +2,7 @@ import { useState } from 'react'
 import AuthorHighlight from './AuthorHighlight'
 
 /* The fields a page passes to <Paper/> (keeps page props small) */
-const FIELDS = ['id', 'title', 'authorsStr', 'venue', 'year', 'status', 'pdf', 'doi', 'preprint', 'code', 'abstract', 'bibtex', 'underReview']
+const FIELDS = ['id', 'title', 'authorsStr', 'venue', 'year', 'status', 'pdf', 'doi', 'preprint', 'code', 'abstract', 'bibtex', 'underReview', 'earlierTitle']
 export const paperProps = (obj) => Object.fromEntries(FIELDS.map(k => [k, obj[k] ?? null]))
 
 /*
@@ -53,6 +53,11 @@ export default function Paper({ pub }) {
           </button>
         ))}
       </p>
+      {pub.earlierTitle && (
+        <p className="paper-meta paper-note">
+          <em>Earlier version on Preprints.org: &ldquo;{pub.earlierTitle}&rdquo;</em>
+        </p>
+      )}
       {open === 'abstract' && (
         <div id={panelId('abstract')} className="paper-panel"><p>{pub.abstract}</p></div>
       )}

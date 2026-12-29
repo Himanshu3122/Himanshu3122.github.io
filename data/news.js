@@ -19,7 +19,7 @@ export const newsData = [
   {
     id: 9,
     date: 'October 2026',
-    title: 'Preprint released: Risk-Calibrated Communication and Adaptive Safe Recovery in Hierarchical Multi-Agent Reinforcement Learning under Compound Communication Failures',
+    title: 'Preprint released: Risk-Calibrated Message Gating in Multi-Agent Reinforcement Learning: Robustness to Misleading Senders and Its Limits',
   },
   {
     id: 8,
